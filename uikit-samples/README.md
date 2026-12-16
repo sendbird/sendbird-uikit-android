@@ -32,6 +32,63 @@ git clone git@github.com:sendbird/sendbird-uikit-android.git
 <img src="images/run.png" alt="Run configuration">
 4. Run the sample app.
 
+## Global UIKit settings
+
+Use this editor to check UIKit feature combinations during QA or sample development without changing code.
+Open **Global UIKit settings** below the App ID field on the sample selection screen.
+It is available before choosing a sample or signing in.
+This is the only editor entry point; the signed-in Basic Usage home does not contain a separate entry.
+The editor exposes 32 publicly writable `UIKitConfig` properties across Common, Channel list,
+Group channel, Channel settings, and Open channel. Group channel settings are grouped into
+Messages, Replies, and Input. Search matches labels, descriptions, and property names.
+
+- Settings edited here are global to the sample app. Switching between Basic Usage, AI Chatbot,
+  Notification, and Customization, or logging out, does not restore or replace them.
+- Options that differ from SDK constructor defaults show a small purple dot beside the title; category rows
+  and tabs count those options. The global settings entry on the sample selection screen shows the same count
+  for currently applied values and refreshes when you return. Its badge is hidden at zero.
+  The footer separately counts unsaved changes, including removal of saved values.
+- Edits remain in a draft until **Save changes** is selected. **Discard** restores the last saved values.
+- **Reset to sample defaults** previews the common Basic preset and SDK defaults for the other options.
+  Saving the Reset deletes saved user edits and applies these concrete defaults for the current process.
+  The reset defaults are not persisted. Edits made after Reset are saved as new user edits.
+- To follow Dashboard values again, save the Reset, force-stop the app, and relaunch it. Closing the editor,
+  logging out, or switching samples is not a process restart. The explicit sample preset still takes priority
+  over Dashboard, as it does on a fresh launch.
+- On startup, the app applies the common Basic preset, then the globally saved user edits. Untouched options
+  follow Dashboard values, falling back to SDK defaults. For example, the preset uses both BUBBLE and TEXT
+  typing styles. AI Chatbot no longer replaces this setting with its own preset on entry.
+- The shared startup preset intentionally applies to all four samples: default user profiles, channel-list
+  typing indicators and message receipts, mentions, voice messages, THREAD replies, THREAD reply navigation,
+  BUBBLE+TEXT typing styles, and feedback. Saved user edits take priority over this preset.
+- Reply navigation, typing styles, and suggested reply options are enabled only when their parent feature
+  is enabled. Disabling a parent preserves its child selections.
+- Typing styles allow text, bubble, both, or neither. Saving neither stores an empty set and hides typing
+  indicators in the conversation even if the parent switch is on. Channel-list typing indicators are a separate option.
+- Only user-edited properties are persisted. Preferences are shared across sample types, users, and application
+  IDs.
+- Actual feature availability also depends on application/channel support. Supergroup reactions are not
+  exposed because their setter is hidden in the current SDK.
+
+`GlobalConfigOptions` defines the common startup preset and the concrete values for Reset.
+No SDK reset API, private SDK field access, or previous-value restoration is used by the sample app.
+The former Basic-exit restoration blocker no longer applies because that restoration path was removed.
+Reset deliberately keeps concrete overrides until process restart, as described above.
+Indicators always compare against SDK constructor defaults.
+
+The UI uses the existing `EntryButton`, `StateHeaderComponent`, UIKit bottom dialogs, colors, and switch
+styles. Editor state (draft and saved values, pending Reset, category, tab, and search) is restored after activity recreation.
+
+Validation:
+```sh
+./gradlew :uikit-samples:testDebugUnitTest :uikit-samples:assembleDebug
+```
+The repository includes 30 Robolectric tests, with JUnit 4.13.2, Robolectric 4.13, and Android resources
+enabled in `uikit-samples/build.gradle`. Tests cover all 32 property mappings, controls, global persistence,
+Reset, activity recreation, navigation, and count boundaries. Dashboard checks use synthetic data through
+the SDK cache/merge path; process restart is simulated by clearing in-memory overrides in test fixtures.
+These checks do not verify a physical-device force-stop or a live Dashboard connection.
+
 ## Security
 
 When a new Sendbird application is created in [Sendbird Dashboard](https://dashbaord.sendbird.com), the default security settings are set permissive to simplify running samples and implementing your first code.

@@ -20,11 +20,19 @@ internal object PreferenceUtils {
     private const val PREFERENCE_KEY_LATEST_USED_SAMPLE = "PREFERENCE_KEY_LATEST_USED_SAMPLE"
     private const val PREFERENCE_KEY_NOTIFICATION_USE_FEED_CHANNEL_ONLY = "PREFERENCE_KEY_NOTIFICATION_USE_FEED_CHANNEL_ONLY"
     private const val PREFERENCE_KEY_REGION = "PREFERENCE_KEY_REGION"
+    private const val PREFERENCE_KEY_UIKIT_CONFIGURATION = "PREFERENCE_KEY_UIKIT_CONFIGURATION"
 
     private lateinit var pref: Preference
     fun init(context: Context) {
         pref = Preference(context, "sendbird-sample")
     }
+
+    var uikitConfiguration: String
+        get() = pref.getString(PREFERENCE_KEY_UIKIT_CONFIGURATION) ?: "{}"
+        set(value) {
+            if (value == "{}") pref.remove(PREFERENCE_KEY_UIKIT_CONFIGURATION)
+            else pref.putString(PREFERENCE_KEY_UIKIT_CONFIGURATION, value)
+        }
 
     var appId: String
         get() = pref.getString(PREFERENCE_KEY_APP_ID) ?: ""
@@ -72,7 +80,7 @@ internal object PreferenceUtils {
             } else {
                 pref.putString(PREFERENCE_KEY_LATEST_USED_SAMPLE, value.name)
             }
-            BaseApplication.setupConfigurations()
+            BaseApplication.setupSampleHandlers()
         }
 
     var region: Region

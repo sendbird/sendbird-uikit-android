@@ -27,6 +27,9 @@ android {
     kotlinOptions {
         jvmTarget = '1.8'
     }
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
     buildFeatures {
         viewBinding true
         buildConfig = true
@@ -34,6 +37,9 @@ android {
 }
 
 dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.13"
+
     implementation "com.sendbird.sdk:uikit:$UIKIT_VERSION"
 
     implementation(platform("com.google.firebase:firebase-bom:32.2.3"))

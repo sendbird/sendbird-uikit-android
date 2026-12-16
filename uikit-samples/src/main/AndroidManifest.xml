@@ -37,6 +37,11 @@
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize|stateHidden" />
 
+        <activity
+            android:name=".common.configuration.GlobalConfigurationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Basic activities -->
         <activity
             android:name=".basic.GroupChannelMainActivity"

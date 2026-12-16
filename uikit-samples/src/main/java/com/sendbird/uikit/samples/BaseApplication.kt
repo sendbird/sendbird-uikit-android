@@ -10,12 +10,10 @@ import com.sendbird.android.params.OpenChannelCreateParams
 import com.sendbird.android.push.SendbirdPushHelper
 import com.sendbird.uikit.SendbirdUIKit
 import com.sendbird.uikit.adapter.SendbirdUIKitAdapter
-import com.sendbird.uikit.consts.ReplyType
-import com.sendbird.uikit.consts.ThreadReplySelectType
-import com.sendbird.uikit.consts.TypingIndicatorType
 import com.sendbird.uikit.interfaces.CustomParamsHandler
 import com.sendbird.uikit.interfaces.UserInfo
-import com.sendbird.uikit.model.configurations.UIKitConfig
+import com.sendbird.uikit.samples.common.configuration.GlobalConfigOptions
+import com.sendbird.uikit.samples.common.configuration.GlobalConfigStore
 import com.sendbird.uikit.samples.common.consts.InitState
 import com.sendbird.uikit.samples.common.consts.SampleType
 import com.sendbird.uikit.samples.common.consts.StringSet
@@ -78,31 +76,18 @@ class BaseApplication : MultiDexApplication() {
             SendbirdUIKit.setLogLevel(SendbirdUIKit.LogLevel.ALL)
         }
 
-        /**
-         * In a sample app, different contextual settings are used in a single app.
-         * These are only used in the sample, because if the app kills and resurrects due to low memory, the last used sample settings should be preserved.
-         */
+        /** Apply shared defaults and saved edits once at application startup. */
         fun setupConfigurations() {
+            GlobalConfigOptions.applySampleDefaults()
+            GlobalConfigStore.applySaved()
+            setupSampleHandlers()
+        }
+
+        /** Sample switching changes handlers, but leaves the app-wide UIKit settings intact. */
+        fun setupSampleHandlers() {
+            SendbirdUIKit.setCustomParamsHandler(null)
             when (PreferenceUtils.selectedSampleType) {
                 null, SampleType.Basic -> {
-                    // set whether to use user profile
-                    UIKitConfig.common.enableUsingDefaultUserProfile = true
-                    // set whether to use typing indicators in channel list
-                    UIKitConfig.groupChannelListConfig.enableTypingIndicator = true
-                    // set whether to use read/delivery receipt in channel list
-                    UIKitConfig.groupChannelListConfig.enableMessageReceiptStatus = true
-                    // set whether to use user mention
-                    UIKitConfig.groupChannelConfig.enableMention = true
-                    // set reply type
-                    UIKitConfig.groupChannelConfig.replyType = ReplyType.THREAD
-                    UIKitConfig.groupChannelConfig.threadReplySelectType = ThreadReplySelectType.THREAD
-                    // set whether to use voice message
-                    UIKitConfig.groupChannelConfig.enableVoiceMessage = true
-                    // set typing indicator types
-                    UIKitConfig.groupChannelConfig.typingIndicatorTypes = setOf(TypingIndicatorType.BUBBLE, TypingIndicatorType.TEXT)
-                    // set whether to use feedback
-                    UIKitConfig.groupChannelConfig.enableFeedback = true
-
                     // set custom params
                     SendbirdUIKit.setCustomParamsHandler(object : CustomParamsHandler {
                         override fun onBeforeCreateOpenChannel(params: OpenChannelCreateParams) {
@@ -113,14 +98,7 @@ class BaseApplication : MultiDexApplication() {
                 }
                 SampleType.Notification -> {}
                 SampleType.Customization -> {}
-                SampleType.AiChatBot -> {
-                    // set typing indicator types
-                    UIKitConfig.groupChannelConfig.typingIndicatorTypes = setOf(TypingIndicatorType.BUBBLE)
-                    // set whether to use feedback
-                    UIKitConfig.groupChannelConfig.enableFeedback = true
-                }
-                else -> {
-                }
+                SampleType.AiChatBot -> {}
             }
         }
     }

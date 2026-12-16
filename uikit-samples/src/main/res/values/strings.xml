@@ -162,10 +162,10 @@
     <string-array name="sb_regions">
         <item>PRODUCTION</item>
         <item>PREPROD</item>
-        <item>NO1</item>
-        <item>NO2</item>
-        <item>NO3</item>
-        <item>NO4</item>
-        <item>NO5</item>
+        <item>CO_A</item>
+        <item>CO_B</item>
+        <item>CO_C</item>
+        <item>CO_D</item>
+        <item>CO_E</item>
     </string-array>
 </resources>

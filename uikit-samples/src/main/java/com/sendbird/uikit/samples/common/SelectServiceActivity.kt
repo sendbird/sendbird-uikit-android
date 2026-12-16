@@ -2,14 +2,17 @@ package com.sendbird.uikit.samples.common
 
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import com.sendbird.android.SendbirdChat
 import com.sendbird.uikit.BuildConfig
 import com.sendbird.uikit.SendbirdUIKit
@@ -17,6 +20,8 @@ import com.sendbird.uikit.log.Logger
 import com.sendbird.uikit.samples.BaseApplication
 import com.sendbird.uikit.samples.R
 import com.sendbird.uikit.samples.aichatbot.AiChatBotLoginActivity
+import com.sendbird.uikit.samples.common.configuration.GlobalConfigOptions
+import com.sendbird.uikit.samples.common.configuration.GlobalConfigurationActivity
 import com.sendbird.uikit.samples.common.consts.InitState
 import com.sendbird.uikit.samples.common.consts.Region
 import com.sendbird.uikit.samples.common.consts.SampleType
@@ -30,9 +35,11 @@ import java.util.regex.Pattern
 
 private const val APP_ID_FORMAT_REX = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
 class SelectServiceActivity : AppCompatActivity() {
+    private lateinit var binding: ActivitySelectServiceBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding = ActivitySelectServiceBinding.inflate(layoutInflater).apply {
+        binding = ActivitySelectServiceBinding.inflate(layoutInflater).apply {
             with(applicationId) {
                 setSelectAllOnFocus(false)
                 SendbirdUIKit.getAdapter()?.appId?.let { setText(it) }
@@ -50,7 +57,7 @@ class SelectServiceActivity : AppCompatActivity() {
 
             regionSpinner.setSelection(PreferenceUtils.region.ordinal)
             regionSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
+                override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                     val selectedRegion = parent.getItemAtPosition(position).toString()
                     Logger.d("Selected region: $selectedRegion")
                     PreferenceUtils.region = Region.valueOf(selectedRegion)
@@ -59,6 +66,9 @@ class SelectServiceActivity : AppCompatActivity() {
                 override fun onNothingSelected(parent: AdapterView<*>) {}
             }
 
+            configurationButton.setOnClickListener {
+                startActivity(Intent(this@SelectServiceActivity, GlobalConfigurationActivity::class.java))
+            }
             basicSampleButton.setOnClickListener {
                 changeServiceType(
                     SampleType.Basic,
@@ -97,6 +107,19 @@ class SelectServiceActivity : AppCompatActivity() {
             }
         }
         setContentView(binding.root)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val count = GlobalConfigOptions.all.count { it.read() != it.sdkDefaultValue }
+        val accent = ContextCompat.getColor(this, R.color.primary_main)
+        binding.configurationButton.findViewById<TextView>(R.id.unreadCount).apply {
+            text = count.toString()
+            visibility = if (count > 0) View.VISIBLE else View.GONE
+            setTextColor(accent)
+            backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 24))
+            contentDescription = resources.getQuantityString(R.plurals.config_default_differences, count, count)
+        }
     }
 
     private fun changeServiceType(type: SampleType, appId: String?, intent: Intent) {
