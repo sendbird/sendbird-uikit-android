@@ -1,4 +1,6 @@
 # Changelog
+### v3.26.4 (Dec 16, 2026) with Chat SDK `v4.37.0`
+- Updated Sendbird Chat SDK to [v4.37.0](https://github.com/sendbird/sendbird-chat-sdk-android/releases/tag/chat%2F4.37.0), which supports post-quantum cryptography (PQC) on connections to Sendbird. On Android 16 (API 36) and earlier, add `conscrypt-android` to use it. See the [Chat SDK v4.37.0 release notes](https://github.com/sendbird/sendbird-chat-sdk-android/releases/tag/chat%2F4.37.0) for setup.
 ### v3.26.3 (Jul 23, 2026) with Chat SDK `v4.36.4`
 - Updated Sendbird Chat SDK to [v4.36.4](https://github.com/sendbird/sendbird-chat-sdk-android/releases/tag/chat%2F4.36.4).
 - Improved the way to check if the application supports super group channels.

@@ -64,7 +64,7 @@
             app:layout_constraintTop_toBottomOf="@id/regionSpinner"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/basicSampleButton"
+            app:layout_constraintBottom_toTopOf="@id/configurationButton"
             >
 
             <com.google.android.material.textfield.TextInputEditText
@@ -82,6 +82,20 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.sendbird.uikit.samples.common.widgets.EntryButton
+            android:id="@+id/configurationButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/sb_size_24"
+            android:layout_marginEnd="@dimen/sb_size_24"
+            android:layout_marginBottom="@dimen/sb_size_32"
+            app:title="@string/config_entry_title"
+            android:description="@string/config_entry_description"
+            app:layout_constraintTop_toBottomOf="@id/applicationIdLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/basicSampleButton" />
+
+        <com.sendbird.uikit.samples.common.widgets.EntryButton
             android:id="@+id/basicSampleButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,7 +103,7 @@
             android:layout_marginStart="@dimen/sb_size_24"
             android:layout_marginEnd="@dimen/sb_size_24"
             android:layout_marginBottom="@dimen/sb_size_16"
-            app:layout_constraintTop_toBottomOf="@id/applicationIdLayout"
+            app:layout_constraintTop_toBottomOf="@id/configurationButton"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toTopOf="@id/customizationSampleButton"

@@ -26,3 +26,8 @@ It consists of two tabs, `ChannelListFragment` and `SampleSettingsFragment`. The
 
 ### `Push notification`
 You can check codes handles FCM Push notification in [MyFirebaseMessagingService.kt](../common/fcm/MyFirebaseMessagingService.kt) 
+
+### UIKit configuration
+
+Open **Global UIKit settings** on the sample selection screen. Settings apply to every sample.
+See the [shared configuration guide](../../../../../../../../README.md#global-uikit-settings) for saving and Reset behavior.

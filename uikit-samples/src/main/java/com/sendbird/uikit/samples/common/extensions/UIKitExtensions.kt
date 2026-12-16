@@ -189,22 +189,22 @@ internal fun <T : Serializable?> Intent.getSerializable(key: String, clazz: Clas
 
 internal fun Region.apiHost(): String? {
     return when (this) {
-        Region.NO1 -> "https://api-no1.sendbirdtest.com"
-        Region.NO2 -> "https://api-no2.sendbirdtest.com"
-        Region.NO3 -> "https://api-no3.sendbirdtest.com"
-        Region.NO4 -> "https://api-no4.sendbirdtest.com"
-        Region.NO5 -> "https://api-no5.sendbirdtest.com"
+        Region.CO_A -> "https://api-co-a.sendbirdtest.com"
+        Region.CO_B -> "https://api-co-b.sendbirdtest.com"
+        Region.CO_C -> "https://api-co-c.sendbirdtest.com"
+        Region.CO_D -> "https://api-co-d.sendbirdtest.com"
+        Region.CO_E -> "https://api-co-e.sendbirdtest.com"
         else -> null
     }
 }
 
 internal fun Region.wsHost(): String? {
     return when (this) {
-        Region.NO1 -> "wss://ws-no1.sendbirdtest.com"
-        Region.NO2 -> "wss://ws-no2.sendbirdtest.com"
-        Region.NO3 -> "wss://ws-no3.sendbirdtest.com"
-        Region.NO4 -> "wss://ws-no4.sendbirdtest.com"
-        Region.NO5 -> "wss://ws-no5.sendbirdtest.com"
+        Region.CO_A -> "wss://ws-co-a.sendbirdtest.com"
+        Region.CO_B -> "wss://ws-co-b.sendbirdtest.com"
+        Region.CO_C -> "wss://ws-co-c.sendbirdtest.com"
+        Region.CO_D -> "wss://ws-co-d.sendbirdtest.com"
+        Region.CO_E -> "wss://ws-co-e.sendbirdtest.com"
         else -> null
     }
 }
