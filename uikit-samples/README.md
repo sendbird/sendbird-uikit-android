@@ -19,7 +19,9 @@ It is disabled by default, To enable it, please check the [README](src/main/java
 
 ## Sendbird Application ID
 
-To streamline the implementation process, a sample Application ID has been provided for codes in this repository. However, you need a unique Sendbird Application ID to properly initialize the Chat SDK and enable its features in your production application. Sendbird Application ID can be found in the Overview page on [Sendbird Dashboard](https://dashbaord.sendbird.com). To learn more about how and when to use the Application ID, see our documentation on [initialization](https://sendbird.com/docs/chat/uikit/v3/android/introduction/send-first-message#2-before-you-start).
+To streamline the implementation process, a sample Application ID has been provided for codes in this repository. However, you need a unique Sendbird Application ID to properly initialize the Chat SDK and enable its features in your production application. Sendbird Application ID can be found in the Overview page on [Sendbird Dashboard](https://dashboard.sendbird.com). To learn more about how and when to use the Application ID, see our documentation on [initialization](https://sendbird.com/docs/chat/uikit/v3/android/introduction/send-first-message#2-before-you-start).
+
+To run the sample app with your own application, see [Try the sample app using your data](../README.md#try-the-sample-app-using-your-data) for the security settings that it needs.
 
 ## How to run
 The following series of steps illustrate how to run the sample app.
@@ -91,6 +93,6 @@ These checks do not verify a physical-device force-stop or a live Dashboard conn
 
 ## Security
 
-When a new Sendbird application is created in [Sendbird Dashboard](https://dashbaord.sendbird.com), the default security settings are set permissive to simplify running samples and implementing your first code.
+The security settings that the sample app needs in [Sendbird Dashboard](https://dashboard.sendbird.com) are for testing only. Don't use them in production.
 
-When launching a production application, make sure to review the security settings beforehand in **Settings > Application > Security** on the dashbaord and set **Access token permission** to **Deny login** because **Read & Write** is not secure and will allow a new user to be automatically created in the SDK if none exists. Ensure that users are authenticated with a Sendbird generated Session Token. Also review the **Access Control** lists. Most apps will want to disable **"Allow retrieving user list"** as that could expose sensitivie information such as usage numbers.
+When launching a production application, make sure to review the security settings beforehand in **Settings > Application > Security** on the dashboard and set **Access token permission** to **Deny login** because **Read & Write** is not secure and will allow a new user to be automatically created in the SDK if none exists. Ensure that users are authenticated with a Sendbird generated Session Token. Also review the **Access Control** lists. Most apps will want to disable **"Allow retrieving user list"** as that could expose sensitivie information such as usage numbers.
