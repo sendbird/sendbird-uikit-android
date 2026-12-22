@@ -43,21 +43,38 @@ The minimum requirements for UIKit for Android are:
 
 If you would like to try the sample app specifically fit to your usage, you can do so by replacing the default sample app ID with yours, which you can obtain by [creating your Sendbird application from the dashboard](https://sendbird.com/docs/chat/v4/android/quickstart/send-first-message#3-install-and-configure-the-chat-sdk-4-step-1-create-a-sendbird-application-from-your-dashboard). Furthermore, you could also add data of your choice on the dashboard to test. This will allow you to experience the sample app with data from your Sendbird application.
 
-For security, signing in without a token and retrieving the user list are turned off by default in new Sendbird applications. The sample app signs in with a user ID only and shows the user list when you create a channel or invite users. In the dashboard, go to **Settings > Application > Security** of your **test application** and change these settings if they are different:
+**These settings are off by default. Turn them on only to run this sample.** The sample signs in with a user ID only and shows the user list when you create a channel or invite users.
 
-- **Access token permission**: **Read & Write**. Otherwise, signing in without a token fails or new users aren't created.
-- **Access control list** > **Allow retrieving user list**: on. Otherwise, the screens that show the user list can't load it.
+| Setting | Default | For this sample |
+|---|---|---|
+| Sign in without a token | Off (**Deny login**) | On (**Read & Write**) |
+| Retrieve the user list from the SDK | Off | On |
 
-You can also change these settings with the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x). `sendbird setup` signs you in and lets you select an organization and an application. Select your **test application** and save it as the default, because the next commands change the selected application:
+Use a test application only. Never turn these on in a production application.
+
+- **With the dashboard**: go to **Settings > Application > Security** of your test application. Set **Access token permission** to **Read & Write**, turn on **Access control list** > **Allow retrieving user list**, and save each section.
+- **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: run these commands. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
 npm install -g @sendbird/cli@latest
+
+# Sign in, select your test application, and save it as the default.
+# The next commands change the selected application.
 sendbird setup
+
+# Allow sign-in without a token (0: allow, 1: read only, 2: deny, the default)
 sendbird app auth-policy set --guest-user-policy 0 --yes
+
+# Allow the SDK to retrieve the user list (default: false)
 sendbird app sdk-acl set --allow-user-list-from-sdk true --yes
 ```
 
-To turn these settings off again, run the last two commands with `--guest-user-policy 2` and `--allow-user-list-from-sdk false`.
+When you finish testing, turn them off again on the same dashboard page or with the CLI:
+
+```bash
+sendbird app auth-policy set --guest-user-policy 2 --yes
+sendbird app sdk-acl set --allow-user-list-from-sdk false --yes
+```
 
 A user that has been issued an access or session token always needs the token, so sign in with a user ID that has none.
 
