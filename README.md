@@ -43,7 +43,7 @@ The minimum requirements for UIKit for Android are:
 
 If you would like to try the sample app specifically fit to your usage, you can do so by replacing the default sample app ID with yours, which you can obtain by [creating your Sendbird application from the dashboard](https://sendbird.com/docs/chat/v4/android/quickstart/send-first-message#3-install-and-configure-the-chat-sdk-4-step-1-create-a-sendbird-application-from-your-dashboard). Furthermore, you could also add data of your choice on the dashboard to test. This will allow you to experience the sample app with data from your Sendbird application.
 
-The sample app signs in with a user ID only and shows the user list when you create a channel or invite users. In the dashboard, go to **Settings > Application > Security** of your **test application** and change these settings if they are different:
+For security, signing in without a token and retrieving the user list are turned off by default in new Sendbird applications. The sample app signs in with a user ID only and shows the user list when you create a channel or invite users. In the dashboard, go to **Settings > Application > Security** of your **test application** and change these settings if they are different:
 
 - **Access token permission**: **Read & Write**. Otherwise, signing in without a token fails or new users aren't created.
 - **Access control list** > **Allow retrieving user list**: on. Otherwise, the screens that show the user list can't load it.
