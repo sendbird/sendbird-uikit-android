@@ -41,12 +41,18 @@ The minimum requirements for UIKit for Android are:
 
 ### Try the sample app using your data
 
-If you would like to try the sample app specifically fit to your usage, you can do so by replacing the default sample app ID with yours, which you can obtain by [creating your Sendbird application from the dashboard](https://sendbird.com/docs/chat/v4/android/quickstart/send-first-message#3-install-and-configure-the-chat-sdk-4-step-1-create-a-sendbird-application-from-your-dashboard). Furthermore, you could also add data of your choice on the dashboard to test. This will allow you to experience the sample app with data from your Sendbird application.
+To try messaging with the shared sample app, sign in as `sample-alice` on one device and `sample-bob` on another. Enter a nickname and leave **Access token** empty. When creating a group channel, you can only select other users listed in `SENDBIRD_SAMPLE_USER_IDS`. Use test data only. Other people can access these accounts and messages.
 
-**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. With the default sample app ID, you can leave the access token empty. Create two test users, `sample-alice` and `sample-bob`, with an access token in a test application:
+For your own app, create a test application in the [Sendbird Dashboard](https://dashboard.sendbird.com). Enter your test application ID on the sample selection screen and choose **Basic Usages**.
+
+**Keep sign-in without a token off.** This is the default (**Settings > Application > Security > Access token permission > Deny login**). The sample signs in with a user ID and an access token. Create two test users, `sample-alice` and `sample-bob`, with an access token in a test application:
 
 - **With the dashboard**: open your test application in the [Sendbird Dashboard](https://dashboard.sendbird.com), go to **Users**, create the two users, and issue an access token for each user.
-- **With the [Sendbird Client Plugin](https://tools.docs.sendbird.com/plugins/client)** for Claude Code or Codex: ask it to create the test users `sample-alice` and `sample-bob` without changing the code, and give it the ID of your test application. It creates the users with the Sendbird CLI, which must be installed and signed in as described in the next item, and tells you which files contain the access tokens. Delete the files when you no longer need them.
+- **With the [Sendbird Client Plugin](https://tools.docs.sendbird.com/plugins/client)** for Claude Code or Codex, install the CLI and sign in as shown below. Replace `YOUR_APP_ID` with your test app ID, then ask the plugin in an interactive session:
+
+  > In test app `YOUR_APP_ID`, create `sample-alice` and `sample-bob`. For existing users, ask before issuing new tokens. Save each access token to a separate private file under `.sendbird-client/sample-users/` and tell me the paths. Keep tokens out of chat and Git. Leave the code and app settings unchanged.
+
+  Confirm the target app before approving. Delete the files after testing.
 - **With the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart)** 0.7.0 or later: sign in, and then find the ID of your organization and of your test application. The email address of your Sendbird account must be verified. The CLI requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x).
 
 ```bash
@@ -57,14 +63,14 @@ sendbird org list
 sendbird app list
 ```
 
-Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Make sure that `YOUR_APP_ID` is the ID of a test application, not a production application. Each command saves the response, which contains the `access_token` of the new user, to a file. Delete the files when you no longer need them:
+If you chose the CLI, create only missing users. If a user already exists, use their saved token or issue a new one in the dashboard. Each output path must be new. Replace `YOUR_ORG_ID` and `YOUR_APP_ID` in the next commands. Use a test app. Each command saves the new user’s `access_token` in a private file. Delete the files after testing.
 
 ```bash
 sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id sample-alice --nickname sample-alice --issue-access-token true --secret-output ~/sample-alice.json --yes
 sendbird chat user create --org-id YOUR_ORG_ID --app-id YOUR_APP_ID --user-id sample-bob --nickname sample-bob --issue-access-token true --secret-output ~/sample-bob.json --yes
 ```
 
-Enter the user ID and the access token of one user on the sign-in screen. To chat between the two, sign in as the other user on a second device or emulator. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
+Enter one user’s ID, access token, and nickname on the sign-in screen. To chat between the two, sign in as the other user on a second device or emulator. The sample saves the token on the device and signs in automatically after the app restarts. Signing out deletes it.
 
 **In production, your app must get the token of the signed-in user from your own server**, which issues it with the Platform API, and get a new one when it expires. Never put a Platform API token in your app.
 

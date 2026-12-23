@@ -18,3 +18,6 @@
 
 uikit-repo
 doc
+
+# Private test user tokens created by the Sendbird Client Plugin
+**/.sendbird-client/sample-users/

@@ -24,7 +24,11 @@ class AiChatBotLoginActivity : LoginActivity() {
     override fun onSignUp() {
         Logger.i(">> AiChatBotLoginActivity::onSignUp(), userId=$inputUserId, nickname=$inputNickname")
         val botId = binding.botId.text.toString()
-        if (botId.isEmpty()) return
+        if (botId.isBlank()) {
+            clearSignInCredentials()
+            binding.botId.requestFocus()
+            return
+        }
         Logger.i("++ onSignUp botId=$botId")
 
         WaitingDialog.show(this)
@@ -33,8 +37,7 @@ class AiChatBotLoginActivity : LoginActivity() {
             WaitingDialog.dismiss()
             if (e != null) {
                 Logger.e(e)
-                PreferenceUtils.userId = ""
-                PreferenceUtils.nickname = ""
+                clearSignInCredentials()
                 PreferenceUtils.botId = ""
                 ContextUtils.toastError(this@AiChatBotLoginActivity, "${e.message}")
                 return@authenticate

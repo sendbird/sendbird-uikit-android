@@ -2,6 +2,7 @@ package com.sendbird.uikit.samples.common
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.widget.doAfterTextChanged
 import com.sendbird.android.SendbirdChat.sdkVersion
 import com.sendbird.android.exception.SendbirdError
 import com.sendbird.android.exception.SendbirdException
@@ -48,11 +49,13 @@ open class LoginActivity : BaseActivity() {
             val sampleType = PreferenceUtils.selectedSampleType
             logoImageView.background = sampleType.getLogoDrawable(context)
             title.text = "${sampleType?.name} Sample"
+            fun updateSignInButton() {
+                signInButton.isEnabled = inputUserId.isNotEmpty() && inputNickname.isNotBlank()
+            }
+            userId.doAfterTextChanged { updateSignInButton() }
+            nickname.doAfterTextChanged { updateSignInButton() }
+            updateSignInButton()
             signInButton.setOnClickListener {
-                // Remove all spaces from userID
-                if (inputUserId.isEmpty() || inputNickname.isEmpty()) {
-                    return@setOnClickListener
-                }
                 PreferenceUtils.userId = inputUserId
                 PreferenceUtils.nickname = inputNickname
                 PreferenceUtils.accessToken = accessToken.text.toString().trim()
@@ -72,6 +75,12 @@ open class LoginActivity : BaseActivity() {
         setContentView(binding.root)
     }
 
+    protected fun clearSignInCredentials() {
+        PreferenceUtils.userId = ""
+        PreferenceUtils.nickname = ""
+        PreferenceUtils.accessToken = ""
+    }
+
     open fun onSignUp() {
         Logger.i(">> LoginActivity::onSignUp()")
         WaitingDialog.show(this)
@@ -79,8 +88,7 @@ open class LoginActivity : BaseActivity() {
             WaitingDialog.dismiss()
             if (e != null) {
                 Logger.e(e)
-                PreferenceUtils.userId = ""
-                PreferenceUtils.nickname = ""
+                clearSignInCredentials()
 
                 ContextUtils.toastError(this@LoginActivity, "${e.message}")
                 return@authenticate
