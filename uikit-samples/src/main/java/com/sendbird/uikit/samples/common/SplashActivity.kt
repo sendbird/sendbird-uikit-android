@@ -3,6 +3,7 @@ package com.sendbird.uikit.samples.common
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
 import com.sendbird.android.exception.SendbirdError
 import com.sendbird.uikit.log.Logger
 import com.sendbird.uikit.samples.BaseApplication.Companion.initStateChanges
@@ -14,7 +15,6 @@ import com.sendbird.uikit.samples.common.extensions.startingIntent
 import com.sendbird.uikit.samples.common.preferences.PreferenceUtils
 import com.sendbird.uikit.samples.common.widgets.WaitingDialog
 import com.sendbird.uikit.samples.databinding.ActivitySplashBinding
-import com.sendbird.uikit.utils.ContextUtils
 
 /**
  * Displays a splash screen.
@@ -37,26 +37,30 @@ class SplashActivity : BaseActivity() {
                 InitState.MIGRATING -> WaitingDialog.show(this@SplashActivity)
                 InitState.FAILED, InitState.SUCCEED -> {
                     WaitingDialog.dismiss()
-                    if (PreferenceUtils.userId.isNotEmpty()) {
-                        authenticate { _, e ->
-                            if (e != null) {
-                                // The server refuses the saved user, for example when the access token
-                                // expired or was revoked. That user logs in again.
-                                if (e.code in REFUSED_USER_ERRORS) {
-                                    PreferenceUtils.userId = ""
-                                    PreferenceUtils.accessToken = ""
-                                    moveToNext()
-                                    return@authenticate
-                                }
-                                ContextUtils.toastError(this@SplashActivity, "${e.message}")
-                                return@authenticate
-                            }
+                    if (PreferenceUtils.userId.isEmpty()) moveToNext() else restoreSession()
+                }
+            }
+        }
+    }
 
-                            moveToNext()
-                        }
-                    } else {
-                        moveToNext()
-                    }
+    private fun restoreSession() {
+        authenticate { _, error ->
+            if (isFinishing || isDestroyed) return@authenticate
+            when {
+                error == null -> moveToNext()
+                error.code in REFUSED_USER_ERRORS -> {
+                    PreferenceUtils.userId = ""
+                    PreferenceUtils.accessToken = ""
+                    moveToNext()
+                }
+                else -> {
+                    // Keep the saved credentials so a temporary connection failure can be retried.
+                    AlertDialog.Builder(this)
+                        .setMessage(R.string.restore_session_failed)
+                        .setPositiveButton(R.string.retry_sign_in) { _, _ -> restoreSession() }
+                        .setNegativeButton(android.R.string.cancel) { _, _ -> finish() }
+                        .setOnCancelListener { finish() }
+                        .show()
                 }
             }
         }
@@ -67,6 +71,7 @@ class SplashActivity : BaseActivity() {
     }
 
     private fun moveToNext() {
+        if (isFinishing || isDestroyed) return
         startActivity(getNextIntent())
         finish()
     }

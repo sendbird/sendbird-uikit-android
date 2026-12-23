@@ -91,6 +91,8 @@ In production, get the users that a user can chat with from your own server.
 
 ## Build with Claude Code or Codex
 
+> **Already added the Sendbird marketplace?** If it points to `sendbird/sendbird-plugins`, skip the marketplace add command below. If it points to an older source, remove that source with `claude plugin marketplace remove sendbird` or `codex plugin marketplace remove sendbird` before adding the current one. See the [plugin installation guide](https://tools.docs.sendbird.com/plugins/client).
+
 The [Client plugin](https://tools.docs.sendbird.com/plugins/client) helps you work with the Android SDK. The [CLI plugin](https://tools.docs.sendbird.com/plugins/cli) sets up the Sendbird CLI and connects it to your test application. Installing the CLI with npm alone does not install either plugin.
 
 Review [the scripts and hooks that run locally](https://github.com/sendbird/sendbird-client-plugin#what-runs-on-your-machine) before installing. Choose one of the following tools.
