@@ -29,19 +29,11 @@ class BaseApplication : MultiDexApplication() {
     companion object {
         internal val initState = MutableLiveData(InitState.NONE)
 
-        /**
-         * The access token entered on the login screen. It is kept in memory only, so the user enters
-         * it again after the app restarts. In production, your app must get the token of the signed-in
-         * user from your own server, which issues it with the Platform API.
-         */
-        internal var accessToken: String? = null
-
         internal val adapter by lazy {
             object : SendbirdUIKitAdapter {
                 override fun getAppId(): String = PreferenceUtils.appId.ifEmpty { APP_ID }
 
-                // Without the qualifier, accessToken would mean this getter itself.
-                override fun getAccessToken(): String? = BaseApplication.accessToken
+                override fun getAccessToken(): String? = PreferenceUtils.accessToken.ifEmpty { null }
 
                 override fun getUserInfo(): UserInfo = object : UserInfo {
                     override fun getUserId(): String = PreferenceUtils.userId

@@ -12,6 +12,7 @@ import com.sendbird.uikit.samples.common.consts.SampleType
 internal object PreferenceUtils {
     private const val PREFERENCE_KEY_APP_ID = "PREFERENCE_KEY_APP_ID"
     private const val PREFERENCE_KEY_USER_ID = "PREFERENCE_KEY_USER_ID"
+    private const val PREFERENCE_KEY_ACCESS_TOKEN = "PREFERENCE_KEY_ACCESS_TOKEN"
     private const val PREFERENCE_KEY_BOT_ID = "PREFERENCE_KEY_BOT_ID"
     private const val PREFERENCE_KEY_NICKNAME = "PREFERENCE_KEY_NICKNAME"
     private const val PREFERENCE_KEY_PROFILE_URL = "PREFERENCE_KEY_PROFILE_URL"
@@ -41,6 +42,15 @@ internal object PreferenceUtils {
     var userId: String
         get() = pref.getString(PREFERENCE_KEY_USER_ID) ?: ""
         set(value) = pref.putString(PREFERENCE_KEY_USER_ID, value)
+
+    /**
+     * The access token entered on the login screen. The sample saves it to sign in again after the app restarts,
+     * because it has no server. In production, your app must get the token of the signed-in user from your own
+     * server, which issues it with the Platform API, and get a new one when it expires.
+     */
+    var accessToken: String
+        get() = pref.getString(PREFERENCE_KEY_ACCESS_TOKEN) ?: ""
+        set(value) = pref.putString(PREFERENCE_KEY_ACCESS_TOKEN, value)
 
     var nickname: String
         get() = pref.getString(PREFERENCE_KEY_NICKNAME) ?: ""
@@ -94,6 +104,7 @@ internal object PreferenceUtils {
     fun clearAll() = pref.clear()
     fun clearUserConfiguration() {
         pref.remove(PREFERENCE_KEY_USER_ID)
+        pref.remove(PREFERENCE_KEY_ACCESS_TOKEN)
         pref.remove(PREFERENCE_KEY_NICKNAME)
         pref.remove(PREFERENCE_KEY_PROFILE_URL)
         pref.remove(PREFERENCE_KEY_DO_NOT_DISTURB)

@@ -55,7 +55,7 @@ open class LoginActivity : BaseActivity() {
                 }
                 PreferenceUtils.userId = inputUserId
                 PreferenceUtils.nickname = inputNickname
-                BaseApplication.accessToken = accessToken.text.toString().trim().ifEmpty { null }
+                PreferenceUtils.accessToken = accessToken.text.toString().trim()
                 // set region
                 val region = PreferenceUtils.region
                 SendbirdUIKit.setCustomHosts(

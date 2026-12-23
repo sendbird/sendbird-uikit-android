@@ -130,7 +130,6 @@ internal fun Activity.logout() {
             SendbirdUIKit.disconnect {
                 WaitingDialog.dismiss()
                 PreferenceUtils.clearUserConfiguration()
-                BaseApplication.accessToken = null
                 cleanUpPreviousSampleSettings()
                 val notificationManager =
                     getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager

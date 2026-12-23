@@ -40,10 +40,11 @@ class SplashActivity : BaseActivity() {
                     if (PreferenceUtils.userId.isNotEmpty()) {
                         authenticate { _, e ->
                             if (e != null) {
-                                // The access token is never saved, so the server refuses a saved user
-                                // who needs one. That user logs in again.
+                                // The server refuses the saved user, for example when the access token
+                                // expired or was revoked. That user logs in again.
                                 if (e.code in REFUSED_USER_ERRORS) {
                                     PreferenceUtils.userId = ""
+                                    PreferenceUtils.accessToken = ""
                                     moveToNext()
                                     return@authenticate
                                 }
