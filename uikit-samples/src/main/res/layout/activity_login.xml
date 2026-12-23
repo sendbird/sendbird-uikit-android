@@ -84,7 +84,7 @@
             app:layout_constraintTop_toBottomOf="@id/botIdLayout"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/nicknameLayout"
+            app:layout_constraintBottom_toTopOf="@id/accessTokenLayout"
             >
 
             <com.google.android.material.textfield.TextInputEditText
@@ -105,6 +105,40 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/accessTokenLayout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/sb_size_56"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/sb_size_16"
+            android:paddingEnd="@dimen/sb_size_16"
+            android:layout_marginTop="@dimen/sb_size_24"
+            app:boxStrokeColor="@color/primary_main"
+            android:background="@drawable/selector_edittext_background_with_focusable"
+            app:hintTextColor="@color/primary_main"
+            app:boxBackgroundMode="outline"
+            app:layout_constraintTop_toBottomOf="@id/userIdLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/nicknameLayout">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/accessToken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/shape_rect_transparent"
+                android:hint="@string/text_hint_access_token"
+                android:imeOptions="actionNext|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:saveEnabled="false"
+                android:textCursorDrawable="@drawable/shape_cursor_drawable"
+                android:textSize="@dimen/sb_text_size_16" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/nicknameLayout"
             android:layout_width="match_parent"
             android:layout_height="@dimen/sb_size_56"
@@ -115,7 +149,7 @@
             app:boxBackgroundMode="outline"
             android:background="@drawable/selector_edittext_background_with_focusable"
             android:layout_marginTop="@dimen/sb_size_24"
-            app:layout_constraintTop_toBottomOf="@id/userIdLayout"
+            app:layout_constraintTop_toBottomOf="@id/accessTokenLayout"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toTopOf="@id/useFeedOnly">

@@ -9,6 +9,7 @@ import com.sendbird.android.push.SendbirdPushHelper
 import com.sendbird.android.user.User
 import com.sendbird.uikit.SendbirdUIKit
 import com.sendbird.uikit.log.Logger
+import com.sendbird.uikit.samples.BaseApplication
 import com.sendbird.uikit.samples.R
 import com.sendbird.uikit.samples.common.extensions.apiHost
 import com.sendbird.uikit.samples.common.extensions.authenticate
@@ -54,6 +55,7 @@ open class LoginActivity : BaseActivity() {
                 }
                 PreferenceUtils.userId = inputUserId
                 PreferenceUtils.nickname = inputNickname
+                BaseApplication.accessToken = accessToken.text.toString().trim().ifEmpty { null }
                 // set region
                 val region = PreferenceUtils.region
                 SendbirdUIKit.setCustomHosts(

@@ -19,6 +19,7 @@ import com.sendbird.uikit.providers.AdapterProviders
 import com.sendbird.uikit.providers.FragmentProviders
 import com.sendbird.uikit.providers.ModuleProviders
 import com.sendbird.uikit.providers.ViewModelProviders
+import com.sendbird.uikit.samples.BaseApplication
 import com.sendbird.uikit.samples.R
 import com.sendbird.uikit.samples.aichatbot.AIChatBotHomeActivity
 import com.sendbird.uikit.samples.aichatbot.AiChatBotLoginActivity
@@ -128,6 +129,7 @@ internal fun Activity.logout() {
             SendbirdUIKit.disconnect {
                 WaitingDialog.dismiss()
                 PreferenceUtils.clearUserConfiguration()
+                BaseApplication.accessToken = null
                 cleanUpPreviousSampleSettings()
                 val notificationManager =
                     getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
