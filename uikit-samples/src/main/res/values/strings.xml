@@ -169,4 +169,5 @@
         <item>CO_D</item>
         <item>CO_E</item>
     </string-array>
+    <string name="logout_failed_retry">Sign-out failed. Check your connection and try signing out again.</string>
 </resources>

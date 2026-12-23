@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.sendbird.android.SendbirdChat
@@ -142,6 +143,7 @@ internal fun Activity.logout() {
         override fun onError(e: SendbirdException) {
             Logger.w(e)
             WaitingDialog.dismiss()
+            Toast.makeText(this@logout, R.string.logout_failed_retry, Toast.LENGTH_LONG).show()
         }
     })
 }
