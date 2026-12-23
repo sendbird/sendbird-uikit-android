@@ -26,6 +26,7 @@ import com.sendbird.uikit.samples.aichatbot.AiChatBotLoginActivity
 import com.sendbird.uikit.samples.basic.BasicHomeActivity
 import com.sendbird.uikit.samples.basic.GroupChannelMainActivity
 import com.sendbird.uikit.samples.common.LoginActivity
+import com.sendbird.uikit.samples.common.SampleUserListQueryHandler
 import com.sendbird.uikit.samples.common.SelectServiceActivity
 import com.sendbird.uikit.samples.common.consts.Region
 import com.sendbird.uikit.samples.common.consts.SampleType
@@ -159,8 +160,8 @@ internal fun cleanUpPreviousSampleSettings() {
     // clear custom params handler
     SendbirdUIKit.setCustomParamsHandler(null)
 
-    // clear custom user list query handler to use default user list query
-    SendbirdUIKit.setCustomUserListQueryHandler(null)
+    // show the test users of the sample instead of all users of the application
+    SendbirdUIKit.setCustomUserListQueryHandler(SampleUserListQueryHandler)
 }
 
 internal fun authenticate(handler: ConnectHandler) {

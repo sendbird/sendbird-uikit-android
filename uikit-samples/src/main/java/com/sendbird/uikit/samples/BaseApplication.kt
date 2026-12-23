@@ -12,6 +12,7 @@ import com.sendbird.uikit.SendbirdUIKit
 import com.sendbird.uikit.adapter.SendbirdUIKitAdapter
 import com.sendbird.uikit.interfaces.CustomParamsHandler
 import com.sendbird.uikit.interfaces.UserInfo
+import com.sendbird.uikit.samples.common.SampleUserListQueryHandler
 import com.sendbird.uikit.samples.common.configuration.GlobalConfigOptions
 import com.sendbird.uikit.samples.common.configuration.GlobalConfigStore
 import com.sendbird.uikit.samples.common.consts.InitState
@@ -75,6 +76,9 @@ class BaseApplication : MultiDexApplication() {
 
         private fun initUIKit(context: Context) {
             SendbirdUIKit.init(adapter, context)
+
+            // show the test users of the sample instead of all users of the application
+            SendbirdUIKit.setCustomUserListQueryHandler(SampleUserListQueryHandler)
 
             // set theme mode
             SendbirdUIKit.setDefaultThemeMode(PreferenceUtils.themeMode)
