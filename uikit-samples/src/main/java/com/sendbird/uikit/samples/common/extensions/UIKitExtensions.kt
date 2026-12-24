@@ -126,24 +126,26 @@ internal fun SampleType?.newRedirectToChannelIntent(
 
 internal fun Activity.logout() {
     WaitingDialog.show(this)
-    SendbirdPushHelper.unregisterHandler(handler = object : PushRequestCompleteHandler {
-        override fun onComplete(isRegistered: Boolean, token: String?) {
-            SendbirdUIKit.disconnect {
-                WaitingDialog.dismiss()
-                PreferenceUtils.clearUserConfiguration()
-                cleanUpPreviousSampleSettings()
-                val notificationManager =
-                    getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-                notificationManager.cancelAll()
-                startActivity(Intent(this@logout, SelectServiceActivity::class.java))
-                finish()
-            }
+    fun finishLogout() {
+        SendbirdUIKit.disconnect {
+            WaitingDialog.dismiss()
+            PreferenceUtils.clearUserConfiguration()
+            cleanUpPreviousSampleSettings()
+            val notificationManager =
+                getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.cancelAll()
+            startActivity(Intent(this@logout, SelectServiceActivity::class.java))
+            finish()
         }
+    }
+
+    SendbirdPushHelper.unregisterHandler(handler = object : PushRequestCompleteHandler {
+        override fun onComplete(isRegistered: Boolean, token: String?) = finishLogout()
 
         override fun onError(e: SendbirdException) {
             Logger.w(e)
-            WaitingDialog.dismiss()
-            Toast.makeText(this@logout, R.string.logout_failed_retry, Toast.LENGTH_LONG).show()
+            Toast.makeText(this@logout, R.string.push_unregister_failed, Toast.LENGTH_LONG).show()
+            finishLogout()
         }
     })
 }

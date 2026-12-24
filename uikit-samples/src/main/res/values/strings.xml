@@ -171,5 +171,5 @@
         <item>CO_D</item>
         <item>CO_E</item>
     </string-array>
-    <string name="logout_failed_retry">Sign-out failed. Check your connection and try signing out again.</string>
+    <string name="push_unregister_failed">Could not unregister this device. You may still receive notifications after signing out.</string>
 </resources>

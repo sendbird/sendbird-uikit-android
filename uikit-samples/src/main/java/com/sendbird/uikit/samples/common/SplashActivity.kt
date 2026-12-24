@@ -86,6 +86,7 @@ class SplashActivity : BaseActivity() {
         val REFUSED_USER_ERRORS = setOf(
             SendbirdError.ERR_USER_DEACTIVATED,
             SendbirdError.ERR_USER_NOT_EXIST,
+            SendbirdError.ERR_TOKEN_EXPIRED,
             SendbirdError.ERR_INVALID_TOKEN,
             SendbirdError.ERR_SESSION_TOKEN_REVOKED,
         )

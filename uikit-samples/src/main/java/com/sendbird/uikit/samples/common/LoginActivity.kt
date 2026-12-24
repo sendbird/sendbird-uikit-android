@@ -29,6 +29,11 @@ import com.sendbird.uikit.utils.ContextUtils
 open class LoginActivity : BaseActivity() {
     protected val binding by lazy { ActivityLoginBinding.inflate(layoutInflater) }
 
+    // Keep the submitted values together if a delayed connection succeeds after the form changes.
+    private var submittedUserId = ""
+    private var submittedNickname = ""
+    private var submittedToken = ""
+
     protected val inputUserId: String
         get() = binding.userId.text.toString().replace("\\s".toRegex(), "")
     protected val inputNickname: String
@@ -56,9 +61,10 @@ open class LoginActivity : BaseActivity() {
             nickname.doAfterTextChanged { updateSignInButton() }
             updateSignInButton()
             signInButton.setOnClickListener {
-                PreferenceUtils.userId = inputUserId
-                PreferenceUtils.nickname = inputNickname
-                PreferenceUtils.accessToken = accessToken.text.toString().trim()
+                submittedUserId = inputUserId
+                submittedNickname = inputNickname
+                submittedToken = accessToken.text.toString().trim()
+                saveSubmittedCredentials()
                 // set region
                 val region = PreferenceUtils.region
                 SendbirdUIKit.setCustomHosts(
@@ -73,6 +79,12 @@ open class LoginActivity : BaseActivity() {
             }
         }
         setContentView(binding.root)
+    }
+
+    private fun saveSubmittedCredentials() {
+        PreferenceUtils.userId = submittedUserId
+        PreferenceUtils.nickname = submittedNickname
+        PreferenceUtils.accessToken = submittedToken
     }
 
     protected fun clearSignInCredentials() {
@@ -100,8 +112,7 @@ open class LoginActivity : BaseActivity() {
 
     protected fun onSignIn() {
         Logger.i(">> LoginActivity::onSignIn()")
-        PreferenceUtils.userId = inputUserId
-        PreferenceUtils.nickname = inputNickname
+        saveSubmittedCredentials()
 
         SendbirdPushHelper.registerHandler(MyFirebaseMessagingService())
         val intent = PreferenceUtils.selectedSampleType.startingIntent(this)
