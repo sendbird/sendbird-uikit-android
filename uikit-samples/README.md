@@ -93,6 +93,4 @@ These checks do not verify a physical-device force-stop or a live Dashboard conn
 
 ## Security
 
-The security settings that the sample app needs in [Sendbird Dashboard](https://dashboard.sendbird.com) are for testing only. Don't use them in production.
-
 When launching a production application, make sure to review the security settings beforehand in **Settings > Application > Security** on the dashboard and set **Access token permission** to **Deny login** because **Read & Write** is not secure and will allow a new user to be automatically created in the SDK if none exists. Ensure that users are authenticated with a Sendbird generated Session Token. Also review the **Access Control** lists. Most apps will want to disable **"Allow retrieving user list"** as that could expose sensitivie information such as usage numbers.

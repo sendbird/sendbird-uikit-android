@@ -26,8 +26,7 @@ class NotificationLoginActivity : LoginActivity() {
             WaitingDialog.dismiss()
             if (e != null) {
                 Logger.e(e)
-                PreferenceUtils.userId = ""
-                PreferenceUtils.nickname = ""
+                clearSignInCredentials()
                 ContextUtils.toastError(this@NotificationLoginActivity, "${e.message}")
                 return@authenticate
             }

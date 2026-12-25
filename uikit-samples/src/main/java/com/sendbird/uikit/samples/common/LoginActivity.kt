@@ -2,6 +2,7 @@ package com.sendbird.uikit.samples.common
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.widget.doAfterTextChanged
 import com.sendbird.android.SendbirdChat.sdkVersion
 import com.sendbird.android.exception.SendbirdError
 import com.sendbird.android.exception.SendbirdException
@@ -9,6 +10,7 @@ import com.sendbird.android.push.SendbirdPushHelper
 import com.sendbird.android.user.User
 import com.sendbird.uikit.SendbirdUIKit
 import com.sendbird.uikit.log.Logger
+import com.sendbird.uikit.samples.BaseApplication
 import com.sendbird.uikit.samples.R
 import com.sendbird.uikit.samples.common.extensions.apiHost
 import com.sendbird.uikit.samples.common.extensions.authenticate
@@ -26,6 +28,11 @@ import com.sendbird.uikit.utils.ContextUtils
  */
 open class LoginActivity : BaseActivity() {
     protected val binding by lazy { ActivityLoginBinding.inflate(layoutInflater) }
+
+    // Keep the submitted values together if a delayed connection succeeds after the form changes.
+    private var submittedUserId = ""
+    private var submittedNickname = ""
+    private var submittedToken = ""
 
     protected val inputUserId: String
         get() = binding.userId.text.toString().replace("\\s".toRegex(), "")
@@ -47,13 +54,17 @@ open class LoginActivity : BaseActivity() {
             val sampleType = PreferenceUtils.selectedSampleType
             logoImageView.background = sampleType.getLogoDrawable(context)
             title.text = "${sampleType?.name} Sample"
+            fun updateSignInButton() {
+                signInButton.isEnabled = inputUserId.isNotEmpty() && inputNickname.isNotBlank()
+            }
+            userId.doAfterTextChanged { updateSignInButton() }
+            nickname.doAfterTextChanged { updateSignInButton() }
+            updateSignInButton()
             signInButton.setOnClickListener {
-                // Remove all spaces from userID
-                if (inputUserId.isEmpty() || inputNickname.isEmpty()) {
-                    return@setOnClickListener
-                }
-                PreferenceUtils.userId = inputUserId
-                PreferenceUtils.nickname = inputNickname
+                submittedUserId = inputUserId
+                submittedNickname = inputNickname
+                submittedToken = accessToken.text.toString().trim()
+                saveSubmittedCredentials()
                 // set region
                 val region = PreferenceUtils.region
                 SendbirdUIKit.setCustomHosts(
@@ -70,6 +81,18 @@ open class LoginActivity : BaseActivity() {
         setContentView(binding.root)
     }
 
+    private fun saveSubmittedCredentials() {
+        PreferenceUtils.userId = submittedUserId
+        PreferenceUtils.nickname = submittedNickname
+        PreferenceUtils.accessToken = submittedToken
+    }
+
+    protected fun clearSignInCredentials() {
+        PreferenceUtils.userId = ""
+        PreferenceUtils.nickname = ""
+        PreferenceUtils.accessToken = ""
+    }
+
     open fun onSignUp() {
         Logger.i(">> LoginActivity::onSignUp()")
         WaitingDialog.show(this)
@@ -77,8 +100,7 @@ open class LoginActivity : BaseActivity() {
             WaitingDialog.dismiss()
             if (e != null) {
                 Logger.e(e)
-                PreferenceUtils.userId = ""
-                PreferenceUtils.nickname = ""
+                clearSignInCredentials()
 
                 ContextUtils.toastError(this@LoginActivity, "${e.message}")
                 return@authenticate
@@ -90,8 +112,7 @@ open class LoginActivity : BaseActivity() {
 
     protected fun onSignIn() {
         Logger.i(">> LoginActivity::onSignIn()")
-        PreferenceUtils.userId = inputUserId
-        PreferenceUtils.nickname = inputNickname
+        saveSubmittedCredentials()
 
         SendbirdPushHelper.registerHandler(MyFirebaseMessagingService())
         val intent = PreferenceUtils.selectedSampleType.startingIntent(this)

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.sendbird.android.SendbirdChat
@@ -19,12 +20,14 @@ import com.sendbird.uikit.providers.AdapterProviders
 import com.sendbird.uikit.providers.FragmentProviders
 import com.sendbird.uikit.providers.ModuleProviders
 import com.sendbird.uikit.providers.ViewModelProviders
+import com.sendbird.uikit.samples.BaseApplication
 import com.sendbird.uikit.samples.R
 import com.sendbird.uikit.samples.aichatbot.AIChatBotHomeActivity
 import com.sendbird.uikit.samples.aichatbot.AiChatBotLoginActivity
 import com.sendbird.uikit.samples.basic.BasicHomeActivity
 import com.sendbird.uikit.samples.basic.GroupChannelMainActivity
 import com.sendbird.uikit.samples.common.LoginActivity
+import com.sendbird.uikit.samples.common.SampleUserListQueryHandler
 import com.sendbird.uikit.samples.common.SelectServiceActivity
 import com.sendbird.uikit.samples.common.consts.Region
 import com.sendbird.uikit.samples.common.consts.SampleType
@@ -123,23 +126,26 @@ internal fun SampleType?.newRedirectToChannelIntent(
 
 internal fun Activity.logout() {
     WaitingDialog.show(this)
-    SendbirdPushHelper.unregisterHandler(handler = object : PushRequestCompleteHandler {
-        override fun onComplete(isRegistered: Boolean, token: String?) {
-            SendbirdUIKit.disconnect {
-                WaitingDialog.dismiss()
-                PreferenceUtils.clearUserConfiguration()
-                cleanUpPreviousSampleSettings()
-                val notificationManager =
-                    getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-                notificationManager.cancelAll()
-                startActivity(Intent(this@logout, SelectServiceActivity::class.java))
-                finish()
-            }
+    fun finishLogout() {
+        SendbirdUIKit.disconnect {
+            WaitingDialog.dismiss()
+            PreferenceUtils.clearUserConfiguration()
+            cleanUpPreviousSampleSettings()
+            val notificationManager =
+                getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.cancelAll()
+            startActivity(Intent(this@logout, SelectServiceActivity::class.java))
+            finish()
         }
+    }
+
+    SendbirdPushHelper.unregisterHandler(handler = object : PushRequestCompleteHandler {
+        override fun onComplete(isRegistered: Boolean, token: String?) = finishLogout()
 
         override fun onError(e: SendbirdException) {
             Logger.w(e)
-            WaitingDialog.dismiss()
+            Toast.makeText(this@logout, R.string.push_unregister_failed, Toast.LENGTH_LONG).show()
+            finishLogout()
         }
     })
 }
@@ -157,8 +163,8 @@ internal fun cleanUpPreviousSampleSettings() {
     // clear custom params handler
     SendbirdUIKit.setCustomParamsHandler(null)
 
-    // clear custom user list query handler to use default user list query
-    SendbirdUIKit.setCustomUserListQueryHandler(null)
+    // show the test users of the sample instead of all users of the application
+    SendbirdUIKit.setCustomUserListQueryHandler(SampleUserListQueryHandler)
 }
 
 internal fun authenticate(handler: ConnectHandler) {

@@ -18,6 +18,7 @@ android {
         multiDexEnabled true
 
         buildConfigField "String", "VERSION_NAME", "\"$UIKIT_VERSION\""
+        buildConfigField "String", "SENDBIRD_SAMPLE_USER_IDS", "\"${project.findProperty("SENDBIRD_SAMPLE_USER_IDS") ?: ""}\""
     }
 
     compileOptions {
